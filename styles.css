@@ -307,6 +307,15 @@ a { color: var(--c-accent); }
 .promo-line select { min-height: 36px; border: 1px solid var(--c-line); border-radius: var(--r-sm); background: var(--c-surface); padding: 0 8px; font-weight: 700; font-size: var(--fs-sm); }
 
 .lines { display: flex; flex-direction: column; }
+.lines-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: calc(var(--s-4) * -1); font-weight: 800; }
+.lines-clear {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-right: calc(var(--s-2) * -1); padding: 0 var(--s-2);
+  border: 0; border-radius: var(--r-pill); background: none; color: var(--c-muted); font: inherit; font-size: var(--fs-sm); font-weight: 700;
+  transition: background-color .15s, color .15s;
+}
+.lines-clear .ico { width: 18px; height: 18px; }
+.lines-clear:hover { color: var(--c-danger); }
+.lines-clear[data-armed] { padding: 0 var(--s-3); background: #FDECEC; color: var(--c-danger); }
 .line { display: grid; grid-template-columns: 1fr auto; gap: 4px var(--s-3); align-items: center; padding: var(--s-3) 0; border-bottom: 1px solid var(--c-line); }
 .line:last-child { border-bottom: 0; }
 .line__title { font-weight: 800; line-height: var(--lh-tight); }

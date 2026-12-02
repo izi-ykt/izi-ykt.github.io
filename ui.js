@@ -270,6 +270,8 @@ function cartPanelHTML() {
       </div>`).join('')}</div></div>` : '';
   const promoRow = s.promoLine ? `<div class="totals__row"><span>🎁 Акция</span><span>${price(s.promoLine.price)}</span></div>` : '';
   return `${closed}${promoHTML(s.promo)}
+    <div class="lines-head"><span>Ваш заказ</span>
+      <button class="lines-clear" type="button" data-action="clear-cart">${icon('trash')}<span>Очистить</span></button></div>
     <ul class="lines">${lines}</ul>
     ${upsell}
     <div class="totals">
@@ -615,6 +617,22 @@ function scrollToEl(el) {
   el?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
 }
 
+/** «Очистить» - в два касания: первое просит подтвердить (3 с), второе очищает. */
+function onClearCart(btn) {
+  if (btn.dataset.armed) {
+    cart.clear();
+    toast('Корзина очищена');
+    return;
+  }
+  btn.dataset.armed = '1';
+  btn.lastElementChild.textContent = 'Точно очистить?';
+  setTimeout(() => {
+    if (!btn.isConnected) return;
+    delete btn.dataset.armed;
+    btn.lastElementChild.textContent = 'Очистить';
+  }, 3000);
+}
+
 function onClick(e) {
   const t = e.target.closest('[data-action]');
   if (!t) return;
@@ -630,6 +648,7 @@ function onClick(e) {
       if (t.closest('#dlg-info')) closeDialog($('#dlg-info'));
       break;
     case 'unclaim': cart.unclaimPromo(); break;
+    case 'clear-cart': onClearCart(t); break;
     case 'repeat': {
       const last = order.getLastOrder();
       if (!last) break;
