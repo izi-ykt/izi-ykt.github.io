@@ -550,7 +550,7 @@ function openInfo(view) {
 
 let openerStack = [];
 
-function openDialog(dlg) {
+export function openDialog(dlg) {
   if (dlg.open) return;
   openerStack.push(document.activeElement);
   dlg.classList.remove('is-closing');
@@ -558,7 +558,7 @@ function openDialog(dlg) {
   setTab(dlg.id === 'dlg-cart' ? 'cart' : dlg.id === 'dlg-info' && $('#info-title')?.textContent === 'Акции' ? 'promo' : dlg.id === 'dlg-info' ? 'contacts' : null);
 }
 
-function closeDialog(dlg, instant = false) {
+export function closeDialog(dlg, instant = false) {
   if (!dlg.open) return;
   const done = () => {
     dlg.classList.remove('is-closing');

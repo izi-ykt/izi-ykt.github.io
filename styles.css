@@ -466,8 +466,79 @@ a.info__row:hover b { color: var(--c-accent); }
 @media (max-width: 1023px) {
   body:has(#cartbar:not([hidden])) .install { bottom: calc(var(--tabbar-h) + var(--safe-b) + 76px); }
 }
+.install__more {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--s-3);
+  margin: calc(var(--s-2) * -1) 0 calc(var(--s-2) * -1) calc(var(--s-2) * -1); padding: var(--s-2);
+  border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left;
+}
+.install__more:active { background: var(--c-surface-2); }
 .install__text { flex: 1; display: grid; line-height: 1.25; font-size: var(--fs-sm); min-width: 0; }
-.install__text span { color: var(--c-muted); font-weight: 600; }
+.install__link { display: inline-flex; align-items: center; gap: 2px; color: var(--c-accent); font-weight: 800; }
+.install__link .ico { width: 16px; height: 16px; }
+@media (max-width: 767px) {
+  .install:has(#install-btn:not([hidden])) .install__icon { display: none; }
+}
+
+/* ---------- «Как добавить на экран Домой»: стекло в духе Apple ---------- */
+.glass {
+  position: fixed; inset: auto 10px calc(10px + var(--safe-b)) 10px; margin: 0 auto;
+  width: auto; max-width: 420px; max-height: calc(100dvh - 20px - var(--safe-b));
+  padding: var(--s-6) var(--s-5) var(--s-4); overflow: auto; overscroll-behavior: contain;
+  border: 1px solid rgb(255 255 255 / .6); border-radius: 34px;
+  background: linear-gradient(165deg, rgb(255 255 255 / .78), rgb(255 255 255 / .56));
+  -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%);
+  box-shadow: 0 30px 70px -10px rgb(28 25 23 / .35), inset 0 1px 0 rgb(255 255 255 / .9);
+  color: var(--c-ink); text-align: center;
+}
+.glass[open] { display: block; animation: glass-in .42s cubic-bezier(.2, .9, .25, 1.15); }
+.glass.is-closing { animation: glass-out .2s ease-in forwards; }
+.glass::backdrop {
+  background: rgb(28 25 23 / .28);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  animation: fade .3s ease;
+}
+.glass.is-closing::backdrop { animation: fade .2s ease reverse forwards; }
+.glass .sheet__grip { background: rgb(28 25 23 / .18); }
+.glass__close {
+  position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
+  background: rgb(120 113 108 / .14); color: var(--c-muted);
+}
+.glass__close .ico { width: 16px; height: 16px; }
+.glass__close:hover { background: rgb(120 113 108 / .22); }
+.glass__logo {
+  display: block; width: 64px; height: 64px; margin: 0 auto var(--s-3); border-radius: 50%;
+  box-shadow: 0 8px 22px -6px rgb(252 93 2 / .55);
+}
+.glass__title { font-size: var(--fs-xl); font-weight: 900; line-height: 1.15; letter-spacing: -.01em; }
+.glass__lead { margin: var(--s-2) auto 0; max-width: 30ch; font-size: var(--fs-sm); font-weight: 600; color: var(--c-muted); }
+.glass__steps {
+  margin: var(--s-5) 0 0; padding: var(--s-1) var(--s-4); list-style: none; counter-reset: step; text-align: left;
+  border-radius: 22px; background: rgb(255 255 255 / .55); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7);
+}
+.glass__steps li {
+  counter-increment: step; display: grid; grid-template-columns: 26px 1fr; gap: var(--s-3); align-items: center;
+  padding: var(--s-3) 0; font-size: .9375rem; font-weight: 600; line-height: 1.35;
+}
+.glass__steps li + li { border-top: 1px solid rgb(28 25 23 / .07); }
+.glass__steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--c-ink); color: #fff; font-size: var(--fs-xs); font-weight: 800;
+}
+.glass__steps b { font-weight: 800; }
+/* «клавиша» - так кнопка выглядит в браузере */
+.gi-key {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; margin: -4px 2px; vertical-align: middle;
+  border-radius: 9px; background: #fff; color: #0A84FF; box-shadow: 0 1px 3px rgb(28 25 23 / .14);
+}
+.gi-key .ico { width: 18px; height: 18px; }
+.glass__actions { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
+.btn--glass { background: rgb(120 113 108 / .12); color: var(--c-ink); }
+.btn--glass:hover { background: rgb(120 113 108 / .2); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgb(255 255 255 / .96); }
+}
+@keyframes glass-in { from { transform: translateY(24px) scale(.94); opacity: 0; } }
+@keyframes glass-out { to { transform: translateY(16px) scale(.96); opacity: 0; } }
 .toast {
   position: fixed; inset: auto auto calc(var(--tabbar-h) + var(--safe-b) + 76px) 50%; margin: 0; border: 0; z-index: 60;
   max-width: calc(100% - 32px); width: max-content; padding: 12px 18px; border-radius: var(--r-pill);
@@ -542,6 +613,8 @@ html:has(dialog[open]) .toast { bottom: auto; top: calc(env(safe-area-inset-top,
   .tabbar, .cartbar, #dlg-cart { display: none !important; }
   .content { padding-bottom: var(--s-10); }
   .install { bottom: 24px; left: auto; right: 24px; }
+  .glass { inset: 0; margin: auto; height: fit-content; }
+  .glass .sheet__grip { display: none; }
   .toast { bottom: 32px; }
   .logo__img { width: 46px; height: 46px; }
 

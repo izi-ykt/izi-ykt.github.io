@@ -124,7 +124,13 @@
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
-    <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></symbol>
+    <symbol id="i-add-square" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 3.5h10A3.5 3.5 0 0 1 20.5 7v10a3.5 3.5 0 0 1-3.5 3.5H7A3.5 3.5 0 0 1 3.5 17V7A3.5 3.5 0 0 1 7 3.5ZM12 8v8M8 12h8"/></symbol>
+    <symbol id="i-dots-v" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18.5" r="2"/></g></symbol>
+    <symbol id="i-dots-h" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/></g></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></g></symbol>
+    <symbol id="i-back"viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M5 12h14"/></symbol>
     <symbol id="i-repeat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
@@ -256,13 +262,13 @@
         <div class="field field--street">
           <label for="f-street">Улица</label>
           <input id="f-street" name="street" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next"
-            placeholder="Начните вводить: Петра…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="street-list">
+            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="street-list">
           <ul class="suggest" id="street-list" role="listbox" aria-label="Подсказки улиц" hidden></ul>
           <p class="field__err" id="e-street"></p>
         </div>
         <div class="field">
           <label for="f-house">Дом</label>
-          <input id="f-house" name="house" placeholder="77 или 12/3" enterkeyhint="next">
+          <input id="f-house" name="house" enterkeyhint="next">
           <p class="field__err" id="e-house"></p>
         </div>
         <div class="field">
@@ -301,7 +307,7 @@
 
       <div class="field">
         <label for="f-comment">Комментарий <span class="muted">- необязательно</span></label>
-        <textarea id="f-comment" name="comment" rows="2" placeholder="Домофон, сдача, вкус сока…"></textarea>
+        <textarea id="f-comment" name="comment" rows="2"></textarea>
       </div>
 
       <div class="co-total" id="co-total"></div>
@@ -333,14 +339,31 @@
   <dialog class="sheet" id="dlg-info" aria-labelledby="info-title"></dialog>
 
   <div class="install" id="install" hidden>
-    <img class="install__icon" src="./icons/logo.webp" alt="" width="44" height="44" loading="lazy">
-    <div class="install__text">
-      <strong>Добавьте izi на телефон</strong>
-      <span id="install-hint">Иконка на экране - заказ в одно касание</span>
-    </div>
+    <!-- вся левая часть - кнопка: открывает пошаговую инструкцию -->
+    <button class="install__more" type="button" id="install-more" aria-haspopup="dialog" aria-controls="dlg-install">
+      <img class="install__icon" src="./icons/logo.webp" alt="" width="44" height="44" loading="lazy">
+      <span class="install__text">
+        <strong class="install__title">Добавьте izi на телефон</strong>
+        <span class="install__link">Как добавить - 3&nbsp;шага<svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+      </span>
+    </button>
     <button class="btn btn--primary btn--sm" type="button" id="install-btn">Установить</button>
     <button class="icon-btn" type="button" id="install-close" aria-label="Не сейчас"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
+
+  <!-- Как добавить на экран «Домой»: стеклянная карточка, шаги под телефон и браузер (app.js) -->
+  <dialog class="glass" id="dlg-install" aria-labelledby="gi-title" aria-describedby="gi-lead">
+    <div class="sheet__grip" aria-hidden="true"></div>
+    <button class="icon-btn glass__close" type="button" data-action="close" aria-label="Закрыть"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <img class="glass__logo" src="./icons/logo.webp" alt="" width="64" height="64" loading="lazy">
+    <h2 class="glass__title" id="gi-title">izi на&nbsp;экране «Домой»</h2>
+    <p class="glass__lead" id="gi-lead">Откроется как приложение&nbsp;- без адресной строки, с&nbsp;сохранённой корзиной.</p>
+    <ol class="glass__steps" id="gi-steps"></ol>
+    <div class="glass__actions">
+      <button class="btn btn--primary btn--block btn--lg" type="button" id="gi-install" hidden>Установить</button>
+      <button class="btn btn--glass btn--block" type="button" data-action="close">Понятно</button>
+    </div>
+  </dialog>
 
   <!-- popover - чтобы тост был виден и поверх открытых шторок -->
   <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
