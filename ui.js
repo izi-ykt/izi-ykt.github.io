@@ -157,7 +157,9 @@ function cardHTML(item, eager = false) {
 }
 
 function renderCategories() {
-  $('#catnav').innerHTML = menu.getCategories().map((c, i) =>
+  // Первый чипс - «Хиты»: блок хитов стоит над меню.
+  const cats = [{ id: 'hits', title: 'Хиты', emoji: '🔥' }, ...menu.getCategories()];
+  $('#catnav').innerHTML = cats.map((c, i) =>
     `<li><a class="chip" href="#cat-${c.id}" data-action="cat" data-cat="${c.id}"${i === 0 ? ' aria-current="true"' : ''}><span aria-hidden="true">${c.emoji}</span>${esc(c.title)}</a></li>`,
   ).join('');
 }
@@ -741,7 +743,7 @@ function setActiveCat(id) {
 }
 
 function setupScrollSpy() {
-  const sections = $$('.menu-section');
+  const sections = $$('#cat-hits, .menu-section');
   let current = null;
   const update = () => {
     const line = $('.topbar').offsetHeight + 120; // линия чуть ниже шапки и чипсов

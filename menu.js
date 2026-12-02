@@ -10,14 +10,15 @@
 //   variants - [{ id, label, price }] если у блюда есть размеры/объёмы.
 
 const CATEGORIES = [
-  { id: 'snacks', title: 'Салаты и закуски', emoji: '🍟' },
+  // Порядок здесь = порядок на сайте (перед ними всегда идут «Хиты»).
   { id: 'pizza', title: 'Пицца 33 см', emoji: '🍕' },
   { id: 'cold-rolls', title: 'Холодные роллы', emoji: '🍣' },
   { id: 'baked-rolls', title: 'Запечённые роллы', emoji: '🍱' },
   { id: 'envelopes', title: 'Конверты', emoji: '🌯' },
+  { id: 'wings', title: 'Крылышки', emoji: '🍗' },
   { id: 'hot', title: 'Горячее', emoji: '🍛' },
   { id: 'soups', title: 'Супы', emoji: '🍜' },
-  { id: 'wings', title: 'Крылышки', emoji: '🍗' },
+  { id: 'snacks', title: 'Салаты и закуски', emoji: '🍟' },
   { id: 'drinks', title: 'Напитки', emoji: '🥤' },
   // Соусов в меню пока нет. Когда появятся - раскомментируйте и добавьте позиции:
   // { id: 'sauces', title: 'Соусы', emoji: '🥫' },
