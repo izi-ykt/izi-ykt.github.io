@@ -1,7 +1,7 @@
 {
-  "name": "izi — доставка еды в Якутске",
+  "name": "izi - доставка еды в Якутске",
   "short_name": "izi",
-  "description": "Пицца, роллы, крылышки. Заказ за минуту — прямо в WhatsApp.",
+  "description": "Пицца, роллы, крылышки. Заказ за минуту - прямо в WhatsApp.",
   "id": "./",
   "start_url": "./?source=pwa",
   "scope": "./",

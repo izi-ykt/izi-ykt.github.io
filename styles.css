@@ -1,8 +1,8 @@
 /* =========================================================
-   izi — дизайн-токены
+   izi - дизайн-токены
    Цвета сняты с логотипа izi (карточка 2ГИС): оранжевый #FC5D02 + белый.
-   Белый на #FC5D02 = 3.13:1 — годится только для крупного текста,
-   поэтому для кнопок с обычным текстом — затемнённый тон того же цвета.
+   Белый на #FC5D02 = 3.13:1 - годится только для крупного текста,
+   поэтому для кнопок с обычным текстом - затемнённый тон того же цвета.
    ========================================================= */
 :root {
   /* Бренд */
@@ -30,7 +30,7 @@
   --c-new-ink: #166534;
   --c-focus: #C24702;
 
-  /* Типографика: Nunito — округлая, дружелюбная, с кириллицей */
+  /* Типографика: Nunito - округлая, дружелюбная, с кириллицей */
   --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --fs-xs: .75rem;   /* 12 */
   --fs-sm: .875rem;  /* 14 */
@@ -128,7 +128,7 @@ a { color: var(--c-accent); }
 }
 .topbar__in { height: 100%; display: flex; align-items: center; gap: var(--s-3); }
 .logo { display: flex; align-items: center; gap: var(--s-2); min-height: var(--tap); min-width: var(--tap); text-decoration: none; color: var(--c-ink); }
-.logo__img { width: 40px; height: 40px; flex: none; }
+.logo__img { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .14)); }
 .logo__sub { display: none; font-size: var(--fs-sm); font-weight: 700; color: var(--c-ink-2); }
 .status {
   display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
@@ -149,7 +149,7 @@ a { color: var(--c-accent); }
 }
 .catnav__list {
   display: flex; gap: var(--s-2); overflow-x: auto; padding: var(--s-2) var(--gutter);
-  min-height: 57px; /* место под чипсы до рендера — без сдвига вёрстки */
+  min-height: 57px; /* место под чипсы до рендера - без сдвига вёрстки */
   scrollbar-width: none; scroll-snap-type: x proximity;
 }
 .catnav__list::-webkit-scrollbar { display: none; }
@@ -157,6 +157,7 @@ a { color: var(--c-accent); }
   display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px;
   border: 1px solid var(--c-line); border-radius: var(--r-pill); background: var(--c-surface);
   font-weight: 800; font-size: var(--fs-sm); color: var(--c-ink); white-space: nowrap; scroll-snap-align: start;
+  text-decoration: none; -webkit-tap-highlight-color: transparent;
   transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
 }
 .chip[aria-current="true"] { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
@@ -173,7 +174,7 @@ a { color: var(--c-accent); }
   border-radius: var(--r-lg); background: var(--c-brand); color: var(--c-ink);
   box-shadow: var(--sh-1); overflow: hidden; position: relative;
 }
-.promo-banner__emoji { font-size: 2.6rem; line-height: 1; }
+.promo-banner__img { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; background: #fff; border: 3px solid #fff; box-shadow: 0 4px 12px rgb(0 0 0 / .18); }
 .promo-banner h2 { font-size: var(--fs-xl); font-weight: 900; line-height: var(--lh-tight); }
 .promo-banner p { font-size: var(--fs-sm); font-weight: 700; }
 
@@ -351,7 +352,7 @@ a { color: var(--c-accent); }
 .sheet__grip { position: absolute; top: 6px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--c-line); }
 .sheet__title { flex: 1; font-size: var(--fs-xl); font-weight: 900; }
 .sheet__head .icon-btn[data-action="checkout-back"] { margin-left: calc(var(--s-3) * -1); }
-.sheet__body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: var(--s-2) var(--s-5) calc(var(--s-5) + var(--safe-b)); }
+.sheet__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--s-2) var(--s-5) calc(var(--s-5) + var(--safe-b)); }
 .sheet__close { position: absolute; top: 10px; right: 10px; z-index: 3; background: rgb(255 255 255 / .9); box-shadow: var(--sh-1); }
 
 /* модалка блюда */
@@ -382,12 +383,24 @@ a { color: var(--c-accent); }
 .field label, .group__label { font-size: var(--fs-sm); font-weight: 800; color: var(--c-ink-2); }
 .field input, .field select, .field textarea {
   width: 100%; min-height: 50px; padding: 12px 14px; border: 1.5px solid var(--c-line); border-radius: var(--r-md);
-  background: var(--c-surface); font-size: 16px; /* 16px — iOS не зумит */ font-weight: 600;
+  background: var(--c-surface); font-size: 16px; /* 16px - iOS не зумит */ font-weight: 600;
   transition: border-color var(--t-fast), box-shadow var(--t-fast);
 }
 .field textarea { resize: vertical; min-height: 64px; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--c-accent); box-shadow: 0 0 0 3px rgb(194 71 2 / .18); }
 .field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: var(--c-danger); }
+.field input::placeholder { color: var(--c-muted); opacity: .75; font-weight: 600; }
+.suggest {
+  margin: 4px 0 0; padding: 4px; list-style: none; border: 1px solid var(--c-line); border-radius: var(--r-md);
+  background: var(--c-surface); box-shadow: var(--sh-2);
+}
+.suggest li {
+  display: flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-3);
+  border-radius: calc(var(--r-md) - 4px); font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.suggest li .ico { width: 18px; height: 18px; flex: none; color: var(--c-accent); }
+.suggest li[aria-selected="true"], .suggest li:active { background: var(--c-brand-soft); }
+@media (hover: hover) { .suggest li:hover { background: var(--c-brand-soft); } }
 .field__err { font-size: var(--fs-xs); font-weight: 800; color: var(--c-danger); min-height: 0; }
 .field__err:empty { display: none; }
 .field__err--form { font-size: var(--fs-sm); text-align: center; }
@@ -493,7 +506,7 @@ html:has(dialog[open]) .toast { bottom: auto; top: calc(env(safe-area-inset-top,
   .addr { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; }
   .addr .field--street { grid-column: auto; }
 
-  /* диалоги — модалки по центру */
+  /* диалоги - модалки по центру */
   .sheet {
     inset: 0; margin: auto; width: min(560px, calc(100% - 48px)); max-height: min(88vh, 860px);
     border-radius: var(--r-xl);

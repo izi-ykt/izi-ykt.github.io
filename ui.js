@@ -1,4 +1,4 @@
-// ui.js — рендер и взаимодействие.
+// ui.js - рендер и взаимодействие.
 // Зависит от: config, menu, cart, order. Ничего не хранит сам, кроме состояния
 // открытой модалки блюда; всё остальное читает через функции модулей.
 // Наружу: init({ onOrderSent }) и toast().
@@ -40,6 +40,72 @@ export function init(options = {}) {
   setInterval(renderStatus, 60_000);
   // Ярлык «Корзина» из установленного приложения.
   if (location.hash === '#cart' && !mqDesktop.matches) openDialog($('#dlg-cart'));
+}
+
+// =========================================================
+// подсказки улиц (streets.js грузится при первом фокусе на поле)
+// =========================================================
+
+function setupStreetSuggest() {
+  const input = form().elements.street;
+  const list = $('#street-list');
+  let streets = null; // Promise модуля streets.js
+  let active = -1;
+
+  const load = () => (streets ||= import('./streets.js'));
+  const options = () => $$('[role="option"]', list);
+  const close = () => {
+    list.hidden = true;
+    list.innerHTML = '';
+    active = -1;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+  };
+  const highlight = (i) => {
+    const opts = options();
+    active = (i + opts.length) % opts.length;
+    opts.forEach((o, k) => o.setAttribute('aria-selected', String(k === active)));
+    input.setAttribute('aria-activedescendant', opts[active].id);
+  };
+  const pick = (label) => {
+    input.value = label;
+    input.dispatchEvent(new Event('input', { bubbles: true })); // снимает ошибку поля
+    close();
+    form().elements.house.focus();
+  };
+  const render = async () => {
+    const found = (await load()).suggestStreets(input.value);
+    if (document.activeElement !== input) return;
+    if (!found.length || (found.length === 1 && found[0] === input.value)) { close(); return; }
+    list.innerHTML = found.map((s, i) =>
+      `<li id="st-${i}" role="option" aria-selected="false">${icon('pin')}<span>${esc(s)}</span></li>`).join('');
+    list.hidden = false;
+    active = -1;
+    input.setAttribute('aria-expanded', 'true');
+  };
+
+  input.addEventListener('focus', load, { once: true });
+  input.addEventListener('input', (e) => { if (e.isTrusted) render(); });
+  input.addEventListener('blur', () => setTimeout(close, 150));
+  input.addEventListener('keydown', (e) => {
+    if (list.hidden) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      highlight(active + (e.key === 'ArrowDown' ? 1 : -1));
+    } else if (e.key === 'Enter' && active >= 0) {
+      e.preventDefault();
+      pick(options()[active].textContent);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation(); // не закрываем всю шторку
+      close();
+    }
+  });
+  list.addEventListener('pointerdown', (e) => e.preventDefault()); // фокус остаётся в поле
+  list.addEventListener('click', (e) => {
+    const o = e.target.closest('[role="option"]');
+    if (o) pick(o.textContent);
+  });
 }
 
 // =========================================================
@@ -129,7 +195,7 @@ function contactsHTML() {
     `<a class="info__row" href="${CONFIG.phoneHref}">${icon('phone')}<span><small>Телефон</small><b>${esc(CONFIG.phone)}</b></span></a>`,
     `<a class="info__row" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${icon('wa')}<span><small>WhatsApp</small><b>Написать нам</b></span></a>`,
     `<a class="info__row" href="mailto:${CONFIG.email}"><span class="info__emoji" aria-hidden="true">✉️</span><span><small>Почта</small><b>${esc(CONFIG.email)}</b></span></a>`,
-    `<div class="info__row"><span class="info__emoji" aria-hidden="true">🕐</span><span><small>Работаем каждый день</small><b>${CONFIG.hours.open}–${CONFIG.hours.close}</b></span></div>`,
+    `<div class="info__row"><span class="info__emoji" aria-hidden="true">🕐</span><span><small>Работаем каждый день</small><b>${CONFIG.hours.open}-${CONFIG.hours.close}</b></span></div>`,
     `<div class="info__row"><span class="info__emoji" aria-hidden="true">🚚</span><span><small>Доставка · ${esc(d.eta)}</small><b>${d.fee == null ? 'Стоимость уточнит оператор' : price(d.fee)}${d.minOrder ? ` · от ${price(d.minOrder)}` : ''}</b></span></div>`,
     `<div class="info__row"><span class="info__emoji" aria-hidden="true">💳</span><span><small>Оплата</small><b>${CONFIG.payments.map(esc).join(', ')}</b></span></div>`,
   ];
@@ -152,7 +218,7 @@ function promoHTML(p) {
     const opts = p.flavors.map((f) => `<option value="${esc(f)}"${f === p.flavor ? ' selected' : ''}>${esc(f)}</option>`).join('');
     return `<div class="promo promo-line">
       <span aria-hidden="true">🎁</span>
-      <span class="promo-line__title">6 крылышек — ${price(p.price)}</span>
+      <span class="promo-line__title">6 крылышек - ${price(p.price)}</span>
       <label class="visually-hidden" for="pf-${uid}">Вкус крылышек</label>
       <select id="pf-${uid++}" data-action="promo-flavor">${opts}</select>
       <button class="icon-btn" type="button" data-action="unclaim" aria-label="Убрать акцию">${icon('close')}</button>
@@ -160,12 +226,12 @@ function promoHTML(p) {
   }
   if (p.eligible) {
     return `<div class="promo promo--ready">
-      <span class="promo__text">🎁 6 крылышек за 1 ₽ — ваши!</span>
+      <span class="promo__text">🎁 6 крылышек за 1 ₽ - ваши!</span>
       <button class="btn btn--sm" style="background:var(--c-ink);color:#fff" type="button" data-action="claim">Забрать</button>
     </div>`;
   }
   return `<div class="promo">
-    <p class="promo__text">Добавьте ещё ${price(p.remaining)} — и 6 крылышек за 1 ₽ 🍗</p>
+    <p class="promo__text">Добавьте ещё ${price(p.remaining)} - и 6 крылышек за 1 ₽</p>
     <div class="promo__bar" role="progressbar" aria-label="До акции" aria-valuemin="0" aria-valuemax="${p.threshold}" aria-valuenow="${p.threshold - p.remaining}">
       <div class="promo__fill" style="transform:scaleX(${p.progress.toFixed(3)})"></div>
     </div>
@@ -184,7 +250,7 @@ function repeatHTML() {
 function cartPanelHTML() {
   const s = cart.getSummary();
   const st = order.getStoreStatus();
-  const closed = st.open ? '' : `<p class="notice notice--closed">Сейчас закрыто — оформите ко времени, от ${CONFIG.hours.open}.</p>`;
+  const closed = st.open ? '' : `<p class="notice notice--closed">Сейчас закрыто - оформите ко времени, от ${CONFIG.hours.open}.</p>`;
   if (!s.count) {
     return `<div class="cart-empty"><div class="cart-empty__emoji" aria-hidden="true">🛵</div>
       <strong>Пока пусто</strong><p>Добавьте что-нибудь вкусное из меню</p></div>${repeatHTML()}${closed}`;
@@ -253,7 +319,7 @@ function onCartEvent(e) {
   renderAll();
   if (e.type === 'add') bump();
   if (e.type === 'promo-lost') toast(`Акция снята: сумма меньше ${price(CONFIG.promo.threshold)}`);
-  if (e.type === 'promo-claimed') toast('🎁 6 крылышек за 1 ₽ — в корзине');
+  if (e.type === 'promo-claimed') toast('🎁 6 крылышек за 1 ₽ - в корзине');
 }
 
 function bump() {
@@ -321,7 +387,7 @@ function openCheckout() {
     if (radios.length) radios.forEach((r) => { r.checked = r.value === v; });
     else if (f.elements[k]) f.elements[k].value = v;
   }
-  // Оплата по умолчанию — первая, чтобы не тратить касание.
+  // Оплата по умолчанию - первая, чтобы не тратить касание.
   const pay = $$('input[name="payment"]', f);
   if (!pay.some((r) => r.checked) && pay[0]) pay[0].checked = true;
 
@@ -335,7 +401,7 @@ function openCheckout() {
   if (!st.open) f.querySelector('input[name="when"][value="later"]').checked = true;
   const note = $('#co-closed');
   note.hidden = st.open;
-  note.textContent = `Сейчас закрыто. Примем заказ ко времени — от ${CONFIG.hours.open}.`;
+  note.textContent = `Сейчас закрыто. Примем заказ ко времени - от ${CONFIG.hours.open}.`;
   $('#pickup-note').textContent = `Заберите заказ: ${CONFIG.address}`;
 
   clearErrors();
@@ -444,9 +510,9 @@ async function onSendTelegram() {
   if (!o || !o.links.telegram) return;
   try {
     await navigator.clipboard.writeText(o.text);
-    toast('Текст заказа скопирован — вставьте его в чат');
+    toast('Текст заказа скопирован - вставьте его в чат');
   } catch {
-    toast('Не удалось скопировать — отправьте заказ через WhatsApp');
+    toast('Не удалось скопировать - отправьте заказ через WhatsApp');
     return;
   }
   openExternal(o.links.telegram);
@@ -465,8 +531,8 @@ function openInfo(view) {
   if (view === 'promo') {
     const p = cart.getPromo();
     dlg.innerHTML = `${head('Акции')}<div class="sheet__body" style="display:grid;gap:16px">
-      <div class="promo-banner"><div class="promo-banner__emoji" aria-hidden="true">🍗</div>
-        <div><h2>6 крылышек за 1 ₽</h2><p>При заказе от ${price(p.threshold)}. Вкус — на выбор.</p></div></div>
+      <div class="promo-banner"><img class="promo-banner__img" src="img/promo-wings.webp" alt="" width="96" height="96" decoding="async">
+        <div><h2>6 крылышек за 1 ₽</h2><p>При заказе от ${price(p.threshold)}. Вкус - на выбор.</p></div></div>
       ${p.claimed ? '<p class="notice">🎁 Акция уже в корзине</p>' : promoHTML(p)}
       <button class="btn btn--primary btn--block btn--lg" type="button" data-action="${p.eligible && !p.claimed ? 'claim' : 'close'}">${p.eligible && !p.claimed ? 'Забрать крылышки' : 'К меню'}</button>
     </div>`;
@@ -514,7 +580,7 @@ function setTab(tab) {
   });
 }
 
-/** Свайп вниз по шапке шторки — закрыть (только телефон). */
+/** Свайп вниз по шапке шторки - закрыть (только телефон). */
 function enableSwipe(dlg) {
   let startY = null;
   let dy = 0;
@@ -642,6 +708,7 @@ function bindEvents() {
     }
   });
   form().addEventListener('submit', onSubmit);
+  setupStreetSuggest();
 
   $$('dialog').forEach((d) => {
     d.addEventListener('cancel', (e) => { e.preventDefault(); closeDialog(d); });
@@ -649,10 +716,10 @@ function bindEvents() {
     enableSwipe(d);
   });
 
-  // Если перешли на ПК-ширину с открытой шторкой корзины — закрыть её (корзина видна сбоку).
+  // Если перешли на ПК-ширину с открытой шторкой корзины - закрыть её (корзина видна сбоку).
   mqDesktop.addEventListener('change', () => { if (mqDesktop.matches) closeDialog($('#dlg-cart'), true); });
 
-  // Вернулись из WhatsApp — освежить статус.
+  // Вернулись из WhatsApp - освежить статус.
   document.addEventListener('visibilitychange', () => { if (!document.hidden) renderStatus(); });
 }
 
@@ -685,7 +752,7 @@ function setupScrollSpy() {
     }
     if (id && id !== current) { current = id; setActiveCat(id); }
   };
-  // 9 замеров на событие — дёшево, троттлинг не нужен.
+  // 9 замеров на событие - дёшево, троттлинг не нужен.
   addEventListener('scroll', update, { passive: true });
   update();
 }

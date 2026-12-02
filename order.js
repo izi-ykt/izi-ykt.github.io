@@ -1,4 +1,4 @@
-// order.js — всё про оформление: время работы, слоты, проверка формы,
+// order.js - всё про оформление: время работы, слоты, проверка формы,
 // текст заказа, ссылки WhatsApp/Telegram, память клиента и прошлого заказа.
 // Зависит только от config. Сводку корзины получает аргументом (не импортирует cart).
 
@@ -6,7 +6,7 @@ import { CONFIG } from './config.js';
 
 const KEYS = CONFIG.storage;
 const SLOT_STEP = 30; // мин
-const PREP_TIME = 60; // мин — раньше этого «ко времени» не предлагаем
+const PREP_TIME = 60; // мин - раньше этого «ко времени» не предлагаем
 
 // ---------- время (всегда по Якутску) ----------
 
@@ -115,7 +115,7 @@ export function getTotals(summary, mode) {
 
 // ---------- проверка ----------
 
-/** Возвращает объект ошибок { поле: текст }. Пустой — всё хорошо. */
+/** Возвращает объект ошибок { поле: текст }. Пустой - всё хорошо. */
 export function validate(c, summary) {
   const e = {};
   if (!summary.count) e.form = 'Корзина пустая';
@@ -147,8 +147,8 @@ function addressLine(c) {
 export function buildMessage(summary, c) {
   const { deliveryNote, total } = getTotals(summary, c.mode);
   const rows = ['🛵 Новый заказ izi', ''];
-  summary.lines.forEach((l) => rows.push(`— ${l.title} ×${l.qty} — ${formatPrice(l.sum)}`));
-  if (summary.promoLine) rows.push(`— 🎁 ${summary.promoLine.title} — ${formatPrice(summary.promoLine.price)}`);
+  summary.lines.forEach((l) => rows.push(`- ${l.title} ×${l.qty} - ${formatPrice(l.sum)}`));
+  if (summary.promoLine) rows.push(`- 🎁 ${summary.promoLine.title} - ${formatPrice(summary.promoLine.price)}`);
   rows.push('');
   if (c.mode === 'delivery') rows.push(`Доставка: ${deliveryNote}`);
   rows.push(`Итого: ${formatPrice(total)}`);
@@ -170,7 +170,7 @@ export function buildMessage(summary, c) {
 export function buildLinks(text) {
   return {
     whatsapp: `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`,
-    // Telegram не умеет подставлять текст в чат по username — текст копируем в буфер.
+    // Telegram не умеет подставлять текст в чат по username - текст копируем в буфер.
     telegram: CONFIG.telegram ? `https://t.me/${CONFIG.telegram}` : null,
   };
 }

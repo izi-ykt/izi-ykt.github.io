@@ -1,4 +1,4 @@
-// app.js — точка входа: запуск интерфейса, service worker, баннер установки.
+// app.js - точка входа: запуск интерфейса, service worker, баннер установки.
 // Зависит от: config, ui. Сам ничего не рендерит, кроме баннера установки.
 
 import { CONFIG } from './config.js';
@@ -20,7 +20,7 @@ const writeState = (patch) => {
   try { localStorage.setItem(KEY, JSON.stringify({ ...readState(), ...patch })); } catch { /* ignore */ }
 };
 
-// Баннер «Установите izi» — только после первого заказа, не при входе.
+// Баннер «Установите izi» - только после первого заказа, не при входе.
 function maybeShowInstall() {
   const st = readState();
   if (!st.ordered || st.dismissed || isStandalone()) return;

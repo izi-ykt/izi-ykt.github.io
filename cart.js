@@ -1,7 +1,7 @@
-// cart.js — состояние корзины, итоги и акция.
+// cart.js - состояние корзины, итоги и акция.
 // Зависит от: config (акция, ключ хранилища), menu (цены и названия).
 // Состояние приватно: снаружи только функции ниже. Цены всегда берутся из меню,
-// а не из localStorage — подменить цену через хранилище нельзя.
+// а не из localStorage - подменить цену через хранилище нельзя.
 
 import { CONFIG } from './config.js';
 import { resolve } from './menu.js';
@@ -57,7 +57,7 @@ function commit(event = { type: 'change' }) {
   }
   try {
     localStorage.setItem(KEYS.cart, JSON.stringify(state));
-  } catch { /* приватный режим / переполнение — корзина живёт в памяти */ }
+  } catch { /* приватный режим / переполнение - корзина живёт в памяти */ }
   emit(event);
 }
 
@@ -165,7 +165,7 @@ export function setPromoFlavor(flavor) {
   commit();
 }
 
-/** Полная сводка для рендера и для сборки заказа. Значения — копии. */
+/** Полная сводка для рендера и для сборки заказа. Значения - копии. */
 export function getSummary() {
   const lines = state.lines.map((l) => {
     const r = resolve(l.itemId, l.variantId);
