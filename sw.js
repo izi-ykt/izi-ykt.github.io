@@ -3,7 +3,7 @@
 // Файлы сайта и шрифты: отдаём из кэша мгновенно и тихо обновляем в фоне.
 // При изменении любых файлов поднимите VERSION - старый кэш удалится.
 
-const VERSION = 'izi-v6';
+const VERSION = 'izi-v7';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 
@@ -20,7 +20,8 @@ const SHELL = [
   './streets.js',
   './img/promo-wings.webp',
   './manifest.json',
-  './icons/favicon.svg',
+  './icons/logo.webp',
+  './icons/favicon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',

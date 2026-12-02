@@ -82,6 +82,8 @@ img, svg { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 h1, h2, h3, p { margin: 0; }
+h1, h2, h3, .sheet__title { text-wrap: balance; }
+p { text-wrap: pretty; }
 ul { margin: 0; padding: 0; list-style: none; }
 a { color: var(--c-accent); }
 :focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; border-radius: 6px; }
@@ -128,7 +130,7 @@ a { color: var(--c-accent); }
 }
 .topbar__in { height: 100%; display: flex; align-items: center; gap: var(--s-3); }
 .logo { display: flex; align-items: center; gap: var(--s-2); min-height: var(--tap); min-width: var(--tap); text-decoration: none; color: var(--c-ink); }
-.logo__img { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .14)); }
+.logo__img { width: 40px; height: 40px; flex: none; border-radius: 50%; box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
 .logo__sub { display: none; font-size: var(--fs-sm); font-weight: 700; color: var(--c-ink-2); }
 .status {
   display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
@@ -150,7 +152,7 @@ a { color: var(--c-accent); }
 .catnav__list {
   display: flex; gap: var(--s-2); overflow-x: auto; padding: var(--s-2) var(--gutter);
   min-height: 57px; /* место под чипсы до рендера - без сдвига вёрстки */
-  scrollbar-width: none; scroll-snap-type: x proximity;
+  scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter);
 }
 .catnav__list::-webkit-scrollbar { display: none; }
 .chip {
@@ -194,6 +196,7 @@ a { color: var(--c-accent); }
   display: grid; grid-auto-flow: column; grid-auto-columns: 46%; gap: var(--s-3);
   overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter) var(--s-2);
   scroll-snap-type: x mandatory; scrollbar-width: none;
+  scroll-padding-inline: var(--gutter); /* иначе Safari прижимает первую карточку к краю экрана */
 }
 .hits__row::-webkit-scrollbar { display: none; }
 .hits__row > * { scroll-snap-align: start; }

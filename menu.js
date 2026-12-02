@@ -101,8 +101,14 @@ const deepFreeze = (o) => {
   return Object.freeze(o);
 };
 
-const categories = deepFreeze(CATEGORIES.map((c) => ({ ...c })));
-const items = deepFreeze(ITEMS.map((i) => ({ photo: null, badges: [], variants: null, ...i })));
+// Типографика: неразрывный пробел после коротких слов и чисел («в корзине», «100 г»)
+// и перед дефисом-тире, чтобы они не повисали в конце или начале строки.
+const typo = (s) => s
+  .replace(/(^|[\s(«])([а-яёА-ЯЁ]{1,2}|\d+) (?=\S)/g, '$1$2 ')
+  .replace(/ - /g, ' - ');
+
+const categories = deepFreeze(CATEGORIES.map((c) => ({ ...c, title: typo(c.title) })));
+const items = deepFreeze(ITEMS.map((i) => ({ photo: null, badges: [], variants: null, ...i, title: typo(i.title), desc: typo(i.desc) })));
 const byId = new Map(items.map((i) => [i.id, i]));
 const norm = (s) => s.toLowerCase().replace(/ё/g, 'е');
 
