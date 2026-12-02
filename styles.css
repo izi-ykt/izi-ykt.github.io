@@ -460,7 +460,12 @@ a.info__row:hover b { color: var(--c-accent); }
   padding: var(--s-3); border-radius: var(--r-lg); background: var(--c-surface); box-shadow: var(--sh-3);
   animation: rise var(--t) var(--ease-out);
 }
-.install__icon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--c-brand); color: #fff; font-weight: 900; }
+.install__icon { width: 44px; height: 44px; flex: none; border-radius: 50%; }
+.install .btn { flex: none; }
+/* есть корзина - баннер поднимается над плашкой «Оформить», чтобы не перекрывать её */
+@media (max-width: 1023px) {
+  body:has(#cartbar:not([hidden])) .install { bottom: calc(var(--tabbar-h) + var(--safe-b) + 76px); }
+}
 .install__text { flex: 1; display: grid; line-height: 1.25; font-size: var(--fs-sm); min-width: 0; }
 .install__text span { color: var(--c-muted); font-weight: 600; }
 .toast {

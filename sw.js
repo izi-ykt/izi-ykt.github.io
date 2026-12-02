@@ -3,7 +3,7 @@
 // Файлы сайта и шрифты: отдаём из кэша мгновенно и тихо обновляем в фоне.
 // При изменении любых файлов поднимите VERSION - старый кэш удалится.
 
-const VERSION = 'izi-v10';
+const VERSION = 'izi-v11';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 

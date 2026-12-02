@@ -8,8 +8,13 @@ const KEY = CONFIG.storage.install;
 const banner = document.getElementById('install');
 const isStandalone = () =>
   matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent)
+const UA = navigator.userAgent;
+const isIOS = /iphone|ipad|ipod/i.test(UA)
   || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(UA);
+// Встроенные браузеры соцсетей и мессенджеров: оттуда на экран «Домой» не добавить.
+const isInApp = /FBAN|FBAV|Instagram|VKAndroidApp|vkclient|Line\/|MicroMessenger|Telegram|OKApp|WhatsApp/i.test(UA);
+const SESSION_KEY = 'izi.install.hidden'; // «✕» прячет баннер до следующего открытия сайта
 
 let deferredPrompt = null;
 
@@ -19,36 +24,45 @@ const readState = () => {
 const writeState = (patch) => {
   try { localStorage.setItem(KEY, JSON.stringify({ ...readState(), ...patch })); } catch { /* ignore */ }
 };
+const hiddenThisVisit = () => {
+  try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch { return false; }
+};
 
-// Баннер «Установите izi» - только после первого заказа, не при входе.
-function maybeShowInstall() {
-  const st = readState();
-  if (!st.ordered || st.dismissed || isStandalone()) return;
-  if (!deferredPrompt && !isIOS) return;
-  const btn = document.getElementById('install-btn');
-  if (isIOS && !deferredPrompt) {
-    document.getElementById('install-hint').textContent = 'Нажмите «Поделиться» → «На экран Домой»';
-    btn.hidden = true;
-  } else {
-    btn.hidden = false;
+/** Что делать, чтобы добавить сайт на экран «Домой», - под конкретный телефон и браузер. */
+function installHint() {
+  if (deferredPrompt) return 'Иконка на экране - заказ в одно касание';
+  if (isInApp) {
+    return isIOS
+      ? 'Откройте сайт в Safari, затем «Поделиться» → «На экран „Домой“»'
+      : 'Откройте сайт в браузере (⋮ → «Открыть в браузере»), затем «Добавить на главный экран»';
   }
+  if (isIOS) return 'Нажмите «Поделиться» → «На экран „Домой“»';
+  return 'Меню браузера ⋮ → «Добавить на главный экран»';
+}
+
+// Баннер «Добавьте izi на экран „Домой“» - сразу при открытии сайта на телефоне (iOS и Android, любой браузер).
+function maybeShowInstall() {
+  if (!(isIOS || isAndroid) || isStandalone() || readState().installed || hiddenThisVisit()) return;
+  document.getElementById('install-hint').textContent = installHint();
+  document.getElementById('install-btn').hidden = !deferredPrompt; // кнопка - только где браузер умеет ставить сам
   banner.hidden = false;
 }
 
-function hideInstall(dismiss) {
+function hideInstall({ installed = false } = {}) {
   banner.hidden = true;
-  if (dismiss) writeState({ dismissed: true });
+  if (installed) writeState({ installed: true });
+  else try { sessionStorage.setItem(SESSION_KEY, '1'); } catch { /* ignore */ }
 }
 
 window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault(); // не показываем системное предложение при входе
+  e.preventDefault(); // вместо системного окна - наш баннер с кнопкой
   deferredPrompt = e;
   maybeShowInstall();
 });
 
 window.addEventListener('appinstalled', () => {
   deferredPrompt = null;
-  hideInstall(true);
+  hideInstall({ installed: true });
 });
 
 document.getElementById('install-btn').addEventListener('click', async () => {
@@ -56,20 +70,14 @@ document.getElementById('install-btn').addEventListener('click', async () => {
   deferredPrompt.prompt();
   const { outcome } = await deferredPrompt.userChoice;
   deferredPrompt = null;
-  hideInstall(outcome === 'accepted');
+  if (outcome === 'accepted') hideInstall({ installed: true });
+  else maybeShowInstall(); // отказались - остаётся подсказка без кнопки
 });
-document.getElementById('install-close').addEventListener('click', () => hideInstall(true));
+document.getElementById('install-close').addEventListener('click', () => hideInstall());
 
-init({
-  onOrderSent() {
-    writeState({ ordered: true });
-    // Показать после закрытия окна «Заказ собран», чтобы не перекрывать его.
-    document.getElementById('dlg-checkout')
-      .addEventListener('close', () => setTimeout(maybeShowInstall, 400), { once: true });
-  },
-});
+init();
 
-maybeShowInstall();
+setTimeout(maybeShowInstall, 600); // чуть позже первого кадра - чтобы баннер «въехал», а не мелькнул
 hideSplash();
 
 // Заставка (только в установленном приложении): держим не меньше 1,2 с от запуска,
