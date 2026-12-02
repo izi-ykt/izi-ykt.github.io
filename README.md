@@ -17,7 +17,7 @@ app.js          точка входа: запуск ui, service worker, банн
 sw.js           офлайн: кэш оболочки, меню и фото блюд
 manifest.json   установка на главный экран
 img/            фото блюд и promo-wings.webp для баннера акции; фото блюд, WebP 640×480 (вырезаны из постеров меню izi в 2ГИС)
-icons/          favicon.svg, icon-192/512, maskable-512, apple-touch-icon, og.png (логотип — inline SVG в index.html)
+icons/          logo.webp (шапка и подвал), favicon.png, icon-192/512, maskable-512, apple-touch-icon, og.png
 ```
 
 ## Схема модулей
