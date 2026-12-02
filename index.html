@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>izi — доставка еды в Якутске | пицца, роллы, крылышки</title>
+  <meta name="description" content="Пицца, роллы, крылышки, вок и супы с доставкой по Якутску. Соберите заказ за минуту — он сразу уйдёт нам в WhatsApp. Открыты с 11:00.">
+  <meta name="theme-color" content="#FC5D02">
+  <link rel="canonical" href="https://izi-ykt.github.io/">
+
+  <!-- PWA / iOS -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="izi">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Open Graph: превью ссылки в WhatsApp/Telegram. URL картинки должен быть абсолютным. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="izi">
+  <meta property="og:title" content="izi — доставка еды в Якутске">
+  <meta property="og:description" content="Пицца, роллы, крылышки. Заказ за минуту — прямо в WhatsApp. 6 крылышек за 1 ₽ при заказе от 1200 ₽.">
+  <meta property="og:url" content="https://izi-ykt.github.io/">
+  <meta property="og:image" content="https://izi-ykt.github.io/icons/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Шрифт: Nunito (кириллица), загрузка без блокировки рендера -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;display=swap"></noscript>
+
+  <link rel="stylesheet" href="./styles.css">
+  <!-- все модули грузятся параллельно, а не цепочкой импортов -->
+  <link rel="modulepreload" href="./ui.js">
+  <link rel="modulepreload" href="./config.js">
+  <link rel="modulepreload" href="./menu.js">
+  <link rel="modulepreload" href="./cart.js">
+  <link rel="modulepreload" href="./order.js">
+  <script type="module" src="./app.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "izi",
+    "description": "Служба доставки еды в Якутске: пицца, роллы, крылышки, горячее и супы.",
+    "url": "https://izi-ykt.github.io/",
+    "image": "https://izi-ykt.github.io/icons/og.png",
+    "telephone": "+7 914 274-47-78",
+    "email": "iziykt.2026@yandex.ru",
+    "servesCuisine": ["Пицца", "Роллы", "Азиатская кухня", "Фастфуд"],
+    "priceRange": "₽₽",
+    "currenciesAccepted": "RUB",
+    "paymentAccepted": "Наличные, банковская карта, перевод, QR-код",
+    "sameAs": ["https://2gis.ru/yakutsk/firm/70000001119443291"],
+    "acceptsReservations": false,
+    "hasMenu": "https://izi-ykt.github.io/#menu",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Петра Алексеева, 77",
+      "addressLocality": "Якутск",
+      "addressRegion": "Республика Саха (Якутия)",
+      "addressCountry": "RU"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "11:00",
+      "closes": "23:00"
+    }]
+  }
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Логотип izi: оранжевая дуга-полумесяц + жирное «izi» с наклоном (по логотипу с 2ГИС).
+         [ЗАГЛУШКА] это векторная перерисовка; если у izi есть исходный SVG — замените содержимое symbol. -->
+    <symbol id="logo" viewBox="0 0 100 100">
+      <path fill="#FC5D02" fill-rule="evenodd" d="M50 3a47 47 0 1 0 0 94a47 47 0 1 0 0-94Zm3 3.5a42.5 42.5 0 1 0 0 85a42.5 42.5 0 1 0 0-85Z"/>
+      <text x="51" y="66" text-anchor="middle" transform="skewX(-9) translate(9 0)" font-family="Nunito, 'Arial Rounded MT Bold', 'Segoe UI Black', sans-serif" font-weight="900" font-size="47" letter-spacing="-1.5" fill="#FC5D02">izi</text>
+    </symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.8Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.4 4.1 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5Zm-3 3.4-8.7 7.9-.3 3.5-1.6-5 10.2-6.4c.5-.3.9 0 .4 0Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h10"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S10.5 3 8 3.5 7 7 12 7Zm0 0s1.5-4 4-3.5S17 7 12 7Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M5 12h14"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#menu">К меню</a>
+
+  <header class="topbar">
+    <div class="topbar__in container">
+      <a class="logo" href="./" aria-label="izi — на главную">
+        <svg class="logo__img" role="img" aria-label="izi" width="40" height="40"><use href="#logo"/></svg>
+        <span class="logo__sub">доставка еды</span>
+      </a>
+      <p class="status" id="status" role="status"><span class="status__dot"></span><span class="status__text">…</span></p>
+      <nav class="topbar__links" aria-label="Связь">
+        <button class="link-btn only-desktop" type="button" data-action="info" data-view="contacts">Контакты</button>
+        <a class="link-btn only-desktop" id="hdr-phone" href="tel:+79142744778">+7 914 274 47 78</a>
+        <a class="btn btn--wa" id="hdr-wa" href="https://wa.me/79142744778" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span class="hide-sm">WhatsApp</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout container">
+    <nav class="catnav" aria-label="Категории меню">
+      <ul class="catnav__list" id="catnav"></ul>
+    </nav>
+
+    <main class="content" id="menu" tabindex="-1">
+      <section class="promo-banner" id="promo" aria-labelledby="promo-title">
+        <div class="promo-banner__emoji" aria-hidden="true">🍗</div>
+        <div class="promo-banner__text">
+          <h2 id="promo-title">6 крылышек за 1 ₽</h2>
+          <p>При заказе от 1 200 ₽. Заберите в корзине.</p>
+        </div>
+      </section>
+
+      <div id="repeat-slot"></div>
+
+      <section class="hits" aria-labelledby="hits-title">
+        <h2 class="section-title" id="hits-title">🔥 Хиты</h2>
+        <div class="hits__row" id="hits"></div>
+      </section>
+
+      <div id="sections"></div>
+
+      <footer class="site-footer" id="contacts">
+        <svg class="site-footer__logo" role="img" aria-label="izi" width="56" height="56"><use href="#logo"/></svg>
+        <div id="footer-info"></div>
+        <p class="site-footer__copy">© izi, Якутск</p>
+      </footer>
+    </main>
+
+    <aside class="cart-aside" aria-label="Корзина">
+      <div class="cart-aside__in">
+        <h2 class="cart-aside__title">Корзина</h2>
+        <div class="cart-panel" data-cart-panel></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="cartbar" id="cartbar" hidden>
+    <button class="cartbar__btn" type="button" data-action="open-cart">
+      <span class="cartbar__sum" id="cartbar-sum"></span>
+      <span class="cartbar__go">Оформить <span aria-hidden="true">→</span></span>
+    </button>
+  </div>
+
+  <nav class="tabbar" aria-label="Разделы">
+    <button class="tabbar__btn" type="button" data-action="tab" data-tab="menu" aria-current="page">
+      <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span>Меню</span>
+    </button>
+    <button class="tabbar__btn" type="button" data-action="tab" data-tab="promo">
+      <svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg><span>Акции</span>
+    </button>
+    <button class="tabbar__btn" type="button" data-action="tab" data-tab="cart">
+      <span class="tabbar__ico"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="badge" id="tab-badge" hidden>0</span></span><span>Корзина</span>
+    </button>
+    <button class="tabbar__btn" type="button" data-action="tab" data-tab="contacts">
+      <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Контакты</span>
+    </button>
+  </nav>
+
+  <!-- Блюдо: bottom sheet на телефоне, модалка по центру на ПК -->
+  <dialog class="sheet" id="dlg-item" aria-labelledby="item-title"></dialog>
+
+  <!-- Корзина (телефон/планшет) -->
+  <dialog class="sheet sheet--tall" id="dlg-cart" aria-labelledby="cart-title">
+    <div class="sheet__head">
+      <span class="sheet__grip" aria-hidden="true"></span>
+      <h2 class="sheet__title" id="cart-title">Корзина</h2>
+      <button class="icon-btn" type="button" data-action="close" aria-label="Закрыть"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="sheet__body cart-panel" data-cart-panel></div>
+  </dialog>
+
+  <!-- Оформление -->
+  <dialog class="sheet sheet--tall" id="dlg-checkout" aria-labelledby="co-title">
+    <div class="sheet__head">
+      <span class="sheet__grip" aria-hidden="true"></span>
+      <button class="icon-btn" type="button" data-action="checkout-back" aria-label="Назад к корзине"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h2 class="sheet__title" id="co-title">Оформление</h2>
+      <button class="icon-btn" type="button" data-action="close" aria-label="Закрыть"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+
+    <form class="sheet__body checkout" id="checkout-form" novalidate>
+      <p class="notice notice--closed" id="co-closed" hidden></p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-name">Имя</label>
+          <input id="f-name" name="name" autocomplete="given-name" enterkeyhint="next" required>
+          <p class="field__err" id="e-name"></p>
+        </div>
+        <div class="field">
+          <label for="f-phone">Телефон</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" enterkeyhint="next" required>
+          <p class="field__err" id="e-phone"></p>
+        </div>
+      </div>
+
+      <fieldset class="seg" aria-label="Способ получения">
+        <label class="seg__opt"><input type="radio" name="mode" value="delivery" checked><span>🚚 Доставка</span></label>
+        <label class="seg__opt"><input type="radio" name="mode" value="pickup"><span>🏃 Самовывоз</span></label>
+      </fieldset>
+
+      <div class="addr" id="addr">
+        <div class="field field--street">
+          <label for="f-street">Улица</label>
+          <input id="f-street" name="street" autocomplete="address-line1" enterkeyhint="next">
+          <p class="field__err" id="e-street"></p>
+        </div>
+        <div class="field">
+          <label for="f-house">Дом</label>
+          <input id="f-house" name="house" enterkeyhint="next">
+          <p class="field__err" id="e-house"></p>
+        </div>
+        <div class="field">
+          <label for="f-flat">Кв.</label>
+          <input id="f-flat" name="flat" inputmode="numeric" autocomplete="address-line2" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label for="f-entrance">Подъезд</label>
+          <input id="f-entrance" name="entrance" inputmode="numeric" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label for="f-floor">Этаж</label>
+          <input id="f-floor" name="floor" inputmode="numeric" enterkeyhint="next">
+        </div>
+      </div>
+      <p class="pickup-note" id="pickup-note" hidden></p>
+
+      <div class="group">
+        <p class="group__label" id="when-label">Когда</p>
+        <fieldset class="seg" aria-labelledby="when-label">
+          <label class="seg__opt"><input type="radio" name="when" value="asap" checked><span>Как можно скорее</span></label>
+          <label class="seg__opt"><input type="radio" name="when" value="later"><span>Ко времени</span></label>
+        </fieldset>
+        <div class="field" id="slot-wrap" hidden>
+          <label for="f-slot" class="visually-hidden">Время</label>
+          <select id="f-slot" name="slot"></select>
+          <p class="field__err" id="e-slot"></p>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group__label" id="pay-label">Оплата</p>
+        <fieldset class="chips" id="pay" aria-labelledby="pay-label"></fieldset>
+        <p class="field__err" id="e-payment"></p>
+      </div>
+
+      <div class="field">
+        <label for="f-comment">Комментарий <span class="muted">— необязательно</span></label>
+        <textarea id="f-comment" name="comment" rows="2" placeholder="Домофон, сдача, вкус сока…"></textarea>
+      </div>
+
+      <div class="co-total" id="co-total"></div>
+      <p class="field__err field__err--form" id="e-form" role="alert"></p>
+
+      <div class="co-actions">
+        <button class="btn btn--primary btn--block btn--lg" type="submit">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Отправить заказ в WhatsApp
+        </button>
+        <button class="btn btn--ghost btn--block" type="button" id="send-tg" data-action="send-tg" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-tg"/></svg> Отправить в Telegram
+        </button>
+        <p class="hint">Откроется WhatsApp с готовым текстом — останется нажать «Отправить».</p>
+      </div>
+    </form>
+
+    <div class="sheet__body done" id="co-done" hidden>
+      <div class="done__emoji" aria-hidden="true">🛵</div>
+      <h3 class="done__title">Заказ собран!</h3>
+      <p>Проверьте, что в WhatsApp нажали «Отправить». Мы ответим и подтвердим время.</p>
+      <a class="btn btn--primary btn--block btn--lg" id="done-wa" href="#" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Открыть WhatsApp ещё раз
+      </a>
+      <button class="btn btn--ghost btn--block" type="button" data-action="close">Вернуться в меню</button>
+    </div>
+  </dialog>
+
+  <!-- Контакты / Акции -->
+  <dialog class="sheet" id="dlg-info" aria-labelledby="info-title"></dialog>
+
+  <div class="install" id="install" hidden>
+    <div class="install__icon" aria-hidden="true">izi</div>
+    <div class="install__text">
+      <strong>Установите izi на телефон</strong>
+      <span id="install-hint">Следующий заказ — в одно касание</span>
+    </div>
+    <button class="btn btn--primary btn--sm" type="button" id="install-btn">Установить</button>
+    <button class="icon-btn" type="button" id="install-close" aria-label="Не сейчас"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+
+  <!-- popover — чтобы тост был виден и поверх открытых шторок -->
+  <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
+</body>
+</html>
