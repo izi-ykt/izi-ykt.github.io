@@ -70,6 +70,26 @@ init({
 });
 
 maybeShowInstall();
+hideSplash();
+
+// Заставка (только в установленном приложении): держим не меньше 1,2 с от запуска,
+// чтобы логотип успел «вдохнуть», ждём шрифт (но не дольше 1,5 с) и плавно убираем.
+function hideSplash() {
+  const el = document.getElementById('splash');
+  if (!el) return;
+  const done = () => {
+    el.classList.add('is-hidden');
+    document.querySelector('meta[name="theme-color"]').content = '#FC5D02';
+    setTimeout(() => el.remove(), 600);
+  };
+  if (!document.documentElement.classList.contains('is-pwa')) { el.remove(); return; }
+  if (location.hash === '#cart') { done(); return; } // ярлык «Корзина» - сразу к делу
+  const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
+  Promise.all([
+    sleep(Math.max(0, 1200 - performance.now())),
+    Promise.race([document.fonts?.ready, sleep(1500)]),
+  ]).then(done);
+}
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
