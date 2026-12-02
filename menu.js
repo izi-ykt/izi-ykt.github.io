@@ -75,7 +75,7 @@ const ITEMS = [
   // Крылышки
   { id: 'wings-bbq', cat: 'wings', photo: 'img/wings-bbq.webp', title: 'Крылышки барбекю', desc: 'Сочные куриные крылышки в насыщенном соусе барбекю с дымными нотками.', price: 349, variants: wingSizes('wings-bbq'), badges: ['hit'] },
   { id: 'wings-spicy', cat: 'wings', photo: 'img/wings-spicy.webp', title: 'Крылышки в остром соусе', desc: 'Сочные маринованные крылышки в пикантном остром соусе.', price: 349, variants: wingSizes('wings-spicy'), badges: ['spicy'] },
-  { id: 'wings-crispy', cat: 'wings', title: 'Хрустящие крылышки', desc: 'Сочные внутри, золотистые и хрустящие снаружи.', price: 349, variants: wingSizes('wings-crispy') },
+  { id: 'wings-crispy', cat: 'wings', photo: 'img/wings-crispy.webp', title: 'Хрустящие крылышки', desc: 'Сочные внутри, золотистые и хрустящие снаружи.', price: 349, variants: wingSizes('wings-crispy') },
   { id: 'wings-teriyaki', cat: 'wings', photo: 'img/wings-teriyaki.webp', title: 'Крылышки терияки', desc: 'Сочные маринованные крылышки в ароматном сладко-солёном соусе терияки.', price: 349, variants: wingSizes('wings-teriyaki') },
 
   // Напитки

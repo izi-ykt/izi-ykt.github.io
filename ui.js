@@ -531,7 +531,7 @@ function openInfo(view) {
   if (view === 'promo') {
     const p = cart.getPromo();
     dlg.innerHTML = `${head('Акции')}<div class="sheet__body" style="display:grid;gap:16px">
-      <div class="promo-banner"><img class="promo-banner__img" src="img/promo-wings.webp" alt="" width="96" height="96" decoding="async">
+      <div class="promo-banner"><img class="promo-banner__img" src="img/promo-crispy.webp" alt="" width="96" height="96" decoding="async">
         <div><h2>6 крылышек за 1 ₽</h2><p>При заказе от ${price(p.threshold)}. Вкус - на выбор.</p></div></div>
       ${p.claimed ? '<p class="notice">🎁 Акция уже в корзине</p>' : promoHTML(p)}
       <button class="btn btn--primary btn--block btn--lg" type="button" data-action="${p.eligible && !p.claimed ? 'claim' : 'close'}">${p.eligible && !p.claimed ? 'Забрать крылышки' : 'К меню'}</button>
